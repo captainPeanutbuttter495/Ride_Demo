@@ -1,0 +1,43 @@
+# Runs the same checks a developer runs locally, on a clean Linux machine,
+# for every push to main and every pull request. No secrets, no builds, no deploys.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# The job only reads the code. Least privilege: a bad dependency in a test run
+# can't push commits or edit releases.
+permissions:
+  contents: read
+
+# A new push to the same branch cancels the run that is still going.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  app:
+    name: App (lint, typecheck, format, tests)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      # Installs exactly what package-lock.json says, and fails if it disagrees with package.json.
+      - run: npm ci
+
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run format:check
+      - run: npm test -- --ci
+
+  # Later jobs (see the 0.5b ticket):
+  #   functions  from 0.7    build functions/ (runs the src/lib copy) and its Jest tests
+  #   rules      from Phase 1  Firestore rules tests with emulators:exec and a demo- project
