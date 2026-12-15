@@ -1,0 +1,5 @@
+# Secrets and local config. These must never be committed.
+# .env.example (names only, no values) is the committed template.
+.env
+.env.*.local
+functions/.secret.local
