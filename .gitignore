@@ -47,3 +47,14 @@ example
 # generated native folders
 /ios
 /android
+
+# Firebase
+.firebase/
+firebase-debug.log
+firebase-debug.*.log
+firestore-debug.log
+ui-debug.log
+database-debug.log
+pubsub-debug.log
+# Emulator data exported with --export-on-exit
+emulator-data/
