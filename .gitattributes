@@ -1,0 +1,13 @@
+# Keep LF line endings in the working tree on every OS.
+# This machine has core.autocrlf=true, which would check files out as CRLF,
+# and Prettier (LF) would then fail `npm run format:check` on a fresh clone.
+* text=auto eol=lf
+
+# Binary files: never touch their bytes
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ttf binary
+*.otf binary
