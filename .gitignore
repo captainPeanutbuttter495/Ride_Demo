@@ -58,3 +58,6 @@ database-debug.log
 pubsub-debug.log
 # Emulator data exported with --export-on-exit
 emulator-data/
+
+# Generated copy of src/lib for Cloud Functions (functions/scripts/copy-shared.mjs)
+functions/src/shared/

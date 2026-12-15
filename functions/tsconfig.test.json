@@ -1,0 +1,11 @@
+// Used only by ts-jest. The build (tsconfig.json) leaves test files out;
+// this adds them back with the Jest types. TypeScript 6 no longer loads
+// @types/* packages automatically, so "jest" is listed.
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": ["jest"]
+  },
+  "include": ["src"],
+  "exclude": []
+}

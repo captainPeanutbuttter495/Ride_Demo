@@ -38,6 +38,27 @@ jobs:
       - run: npm run format:check
       - run: npm test -- --ci
 
-  # Later jobs (see the 0.5b ticket):
-  #   functions  from 0.7    build functions/ (runs the src/lib copy) and its Jest tests
-  #   rules      from Phase 1  Firestore rules tests with emulators:exec and a demo- project
+  functions:
+    name: Functions (build, tests)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: functions
+    steps:
+      # Full checkout: the build copies ../src/lib into functions/src/shared.
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: functions/package-lock.json
+
+      - run: npm ci
+      # prebuild and pretest run copy-shared first.
+      - run: npm run build
+      - run: npm test -- --ci
+
+  # Later job (see the 0.5b ticket):
+  #   rules  from Phase 1  Firestore rules tests with emulators:exec and a demo- project
